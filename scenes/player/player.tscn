@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://coii8i5yl2rr3"]
+
+[ext_resource type="Texture2D" uid="uid://byg0ik14kh0ao" path="res://assets/characters/player.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://cka0yv00vy21d" path="res://scenes/player/player.gd" id="1_dovo2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5gtgg"]
+
+[sub_resource type="Animation" id="Animation_dovo2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_gmlin"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_lvxji"]
+resource_name = "walk"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [25, 26, 27, 28, 29]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p47bc"]
+_data = {
+&"RESET": SubResource("Animation_dovo2"),
+&"idle": SubResource("Animation_gmlin"),
+&"walk": SubResource("Animation_lvxji")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=769119068]
+script = ExtResource("1_dovo2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1967480829]
+texture = ExtResource("1_8afob")
+hframes = 12
+vframes = 22
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2068137974]
+shape = SubResource("CapsuleShape2D_5gtgg")
+
+[node name="PlayerCam" type="Camera2D" parent="." unique_id=2030022554]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1901177670]
+libraries/ = SubResource("AnimationLibrary_p47bc")
+autoplay = &"idle"
