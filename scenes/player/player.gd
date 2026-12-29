@@ -74,5 +74,21 @@ func change_state(new_state: PlayerState) -> void:
 		return
 
 	_state = new_state
+	
+	match _state:
+		PlayerState.Idle:
+			pass
+		PlayerState.Walking:
+			pass
+		PlayerState.Running:
+			pass
+		PlayerState.Jumping:
+			pass
+		PlayerState.Attacking:
+			pass
+		PlayerState.Hurt:
+			pass
+		PlayerState.Dead:
+			pass
 
 	animation_player.play(ANIMATIONS[_state])
