@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bdw754utubl72"]
+
+[ext_resource type="PackedScene" uid="uid://c8glpxmpsp4lj" path="res://scenes/enemies/enemy_base/enemy_base.tscn" id="1_g6xpk"]
+[ext_resource type="Texture2D" uid="uid://dmv581su6er5w" path="res://assets/characters/neighbor.png" id="2_1jgmh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rbebl"]
+radius = 8.0
+
+[sub_resource type="Animation" id="Animation_1jgmh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_nbnp8"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_rsk10"]
+resource_name = "running"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [36, 37, 38, 39, 40, 41]
+}
+
+[sub_resource type="Animation" id="Animation_5eaa5"]
+resource_name = "walking"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5eaa5"]
+_data = {
+&"RESET": SubResource("Animation_1jgmh"),
+&"idle": SubResource("Animation_nbnp8"),
+&"running": SubResource("Animation_rsk10"),
+&"walking": SubResource("Animation_5eaa5")
+}
+
+[node name="Husband" unique_id=1579190878 instance=ExtResource("1_g6xpk")]
+collision_mask = 2
+
+[node name="Sprite2D" parent="." index="0" unique_id=1072700467]
+texture = ExtResource("2_1jgmh")
+hframes = 12
+vframes = 22
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=37803568]
+position = Vector2(-1, 1)
+shape = SubResource("CapsuleShape2D_rbebl")
+
+[node name="RayCast2D" parent="." index="2" unique_id=1954863468]
+collide_with_areas = true
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=589867005]
+libraries/ = SubResource("AnimationLibrary_5eaa5")
+autoplay = &"idle"

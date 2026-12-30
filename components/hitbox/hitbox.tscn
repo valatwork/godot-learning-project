@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://kwdq1uvc28hb" path="res://components/hitbox/hitbox.gd" id="1_2y4qk"]
 
 [node name="HitBox" type="Area2D" unique_id=575706991]
+collision_layer = 0
+collision_mask = 4
 script = ExtResource("1_2y4qk")
-shape_rotation = null
-collision_enabled = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2064514149]
+disabled = true

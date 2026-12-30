@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cb5sar8f8lxy1" path="res://scenes/debug/debug_ui.tscn" id="3_8lvw5"]
 [ext_resource type="Script" uid="uid://bqo5yxcs51af" path="res://scenes/level/area_2d.gd" id="3_v8w54"]
 [ext_resource type="Script" uid="uid://bxsfo5wyxm2gl" path="res://scenes/level/area_2d_2.gd" id="4_rgbux"]
+[ext_resource type="PackedScene" uid="uid://bdw754utubl72" path="res://scenes/enemies/husband/husband.tscn" id="6_ppe2f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8w54"]
 texture = ExtResource("1_rssap")
@@ -258,10 +259,13 @@ tile_set = SubResource("TileSet_ye045")
 
 [node name="Player" parent="." unique_id=769119068 instance=ExtResource("2_uj0hi")]
 position = Vector2(84, 51)
+collision_layer = 2
+collision_mask = 13
 
 [node name="Debug" type="Node" parent="." unique_id=1602356002]
 
 [node name="Area2D" type="Area2D" parent="Debug" unique_id=1180115102]
+collision_layer = 4
 collision_mask = 2
 script = ExtResource("3_v8w54")
 
@@ -278,6 +282,8 @@ text = "asdasd"
 label_settings = SubResource("LabelSettings_rgbux")
 
 [node name="Area2D2" type="Area2D" parent="Debug" unique_id=711253318]
+position = Vector2(167, -141)
+collision_layer = 0
 collision_mask = 2
 script = ExtResource("4_rgbux")
 
@@ -294,6 +300,10 @@ text = "asdasd"
 label_settings = SubResource("LabelSettings_v8w54")
 
 [node name="DebugUi" parent="Debug" unique_id=2018422893 instance=ExtResource("3_8lvw5")]
+
+[node name="Enemies" type="Node" parent="." unique_id=1361709]
+
+[node name="Husband" parent="Enemies" unique_id=1579190878 instance=ExtResource("6_ppe2f")]
 
 [connection signal="area_entered" from="Debug/Area2D" to="Debug/Area2D" method="_on_area_entered"]
 [connection signal="area_entered" from="Debug/Area2D2" to="Debug/Area2D2" method="_on_area_entered"]
