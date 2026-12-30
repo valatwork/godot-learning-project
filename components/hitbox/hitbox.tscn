@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://yr544vrykx5h"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdfow"]
+[ext_resource type="Script" uid="uid://kwdq1uvc28hb" path="res://components/hitbox/hitbox.gd" id="1_2y4qk"]
 
 [node name="HitBox" type="Area2D" unique_id=575706991]
+script = ExtResource("1_2y4qk")
+shape_rotation = null
+collision_enabled = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2064514149]
-shape = SubResource("RectangleShape2D_qdfow")

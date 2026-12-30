@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://b76qpdev4dlwm" path="res://assets/tilemaps/RPGpack_sheet.png" id="1_rssap"]
 [ext_resource type="PackedScene" uid="uid://coii8i5yl2rr3" path="res://scenes/player/player.tscn" id="2_uj0hi"]
+[ext_resource type="PackedScene" uid="uid://cb5sar8f8lxy1" path="res://scenes/debug/debug_ui.tscn" id="3_8lvw5"]
+[ext_resource type="Script" uid="uid://bqo5yxcs51af" path="res://scenes/level/area_2d.gd" id="3_v8w54"]
+[ext_resource type="Script" uid="uid://bxsfo5wyxm2gl" path="res://scenes/level/area_2d_2.gd" id="4_rgbux"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8w54"]
 texture = ExtResource("1_rssap")
@@ -239,6 +242,14 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_ye045"]
 sources/2 = SubResource("TileSetAtlasSource_v8w54")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lvw5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rgbux"]
+font_size = 7
+
+[sub_resource type="LabelSettings" id="LabelSettings_v8w54"]
+font_size = 7
+
 [node name="level_base" type="Node" unique_id=982333507]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2098856771]
@@ -247,3 +258,42 @@ tile_set = SubResource("TileSet_ye045")
 
 [node name="Player" parent="." unique_id=769119068 instance=ExtResource("2_uj0hi")]
 position = Vector2(84, 51)
+
+[node name="Debug" type="Node" parent="." unique_id=1602356002]
+
+[node name="Area2D" type="Area2D" parent="Debug" unique_id=1180115102]
+collision_mask = 2
+script = ExtResource("3_v8w54")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Debug/Area2D" unique_id=142069781]
+position = Vector2(117, 51)
+shape = SubResource("RectangleShape2D_8lvw5")
+
+[node name="Label" type="Label" parent="Debug/Area2D" unique_id=1939107072]
+offset_left = 105.0
+offset_top = 16.0
+offset_right = 160.0
+offset_bottom = 39.0
+text = "asdasd"
+label_settings = SubResource("LabelSettings_rgbux")
+
+[node name="Area2D2" type="Area2D" parent="Debug" unique_id=711253318]
+collision_mask = 2
+script = ExtResource("4_rgbux")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Debug/Area2D2" unique_id=1746504483]
+position = Vector2(40, 53)
+shape = SubResource("RectangleShape2D_8lvw5")
+
+[node name="Label2" type="Label" parent="Debug/Area2D2" unique_id=1291884258]
+offset_left = 15.0
+offset_top = 21.0
+offset_right = 70.0
+offset_bottom = 44.0
+text = "asdasd"
+label_settings = SubResource("LabelSettings_v8w54")
+
+[node name="DebugUi" parent="Debug" unique_id=2018422893 instance=ExtResource("3_8lvw5")]
+
+[connection signal="area_entered" from="Debug/Area2D" to="Debug/Area2D" method="_on_area_entered"]
+[connection signal="area_entered" from="Debug/Area2D2" to="Debug/Area2D2" method="_on_area_entered"]

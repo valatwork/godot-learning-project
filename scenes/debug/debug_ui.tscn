@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cb5sar8f8lxy1"]
+
+[ext_resource type="Script" uid="uid://rjt2vo7pyh1" path="res://scenes/debug/debug_ui.gd" id="1_grxdk"]
+
+[node name="DebugUi" type="Control" unique_id=2018422893]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_grxdk")
+
+[node name="PlayerState" type="Label" parent="." unique_id=1508981143]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "asdasd"
