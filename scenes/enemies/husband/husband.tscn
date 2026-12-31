@@ -82,6 +82,9 @@ _data = {
 
 [node name="Husband" unique_id=1579190878 instance=ExtResource("1_g6xpk")]
 collision_mask = 6
+walking_speed = 20.0
+running_speed = 50.0
+jumping_speed = 0.0
 
 [node name="Sprite2D" parent="." index="0" unique_id=1072700467]
 texture = ExtResource("2_1jgmh")

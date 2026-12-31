@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://yr544vrykx5h" path="res://components/hitbox/hitbox.tscn" id="3_gmlin"]
 [ext_resource type="AudioStream" uid="uid://dvm4ecxq01okf" path="res://assets/audio/sfx/hard_slap.mp3" id="3_lvxji"]
 [ext_resource type="AudioStream" uid="uid://byl27rongg1tm" path="res://assets/audio/sfx/whoosh.mp3" id="4_p47bc"]
+[ext_resource type="PackedScene" uid="uid://d02v0ha031sxn" path="res://components/health_bar/health_bar.tscn" id="6_75vfm"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5gtgg"]
 
@@ -174,11 +175,15 @@ position = Vector2(18, 0)
 collision_layer = 2
 collision_mask = 13
 collision_shape = SubResource("RectangleShape2D_2y4qk")
-shape_rotation = 0.0
-collision_enabled = false
 
 [node name="AudioAttack" type="AudioStreamPlayer2D" parent="." unique_id=941895026]
 stream = SubResource("AudioStreamInteractive_gmlin")
+
+[node name="HealthBarUi" parent="." unique_id=675570654 instance=ExtResource("6_75vfm")]
+offset_left = -24.0
+offset_top = -44.0
+offset_right = 24.0
+offset_bottom = 4.0
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

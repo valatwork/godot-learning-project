@@ -20,8 +20,6 @@ collision_mask = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=589867005]
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1312745463]
-
 [node name="HurtBox" type="Area2D" parent="." unique_id=1191940660]
 collision_layer = 4
 collision_mask = 2
@@ -30,3 +28,5 @@ collision_mask = 2
 shape = SubResource("RectangleShape2D_2hqhx")
 
 [node name="StunTimer" type="Timer" parent="." unique_id=1276683857]
+
+[node name="Sounds" type="Node" parent="." unique_id=868715256]

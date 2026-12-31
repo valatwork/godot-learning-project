@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d02v0ha031sxn"]
+
+[ext_resource type="Texture2D" uid="uid://bo3ckc0jnen8x" path="res://assets/ui_elements/bar_round_large_l.png" id="1_7k0xp"]
+[ext_resource type="Script" uid="uid://nhbgb27ciok4" path="res://components/health_bar/health_bar_ui.gd" id="1_l2236"]
+[ext_resource type="Texture2D" uid="uid://d0xlnreoc80kr" path="res://assets/ui_elements/bar_round_large_m.png" id="2_l2236"]
+[ext_resource type="Script" uid="uid://cscwdypxg2a5v" path="res://components/health_bar/health_bar.gd" id="3_bjv4q"]
+[ext_resource type="Texture2D" uid="uid://c54eo4ygx1fhw" path="res://assets/ui_elements/bar_round_large_r.png" id="4_f3gwj"]
+
+[node name="HealthBarUi" type="HBoxContainer" unique_id=675570654]
+custom_minimum_size = Vector2(32, 3)
+offset_right = 48.0
+offset_bottom = 48.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+script = ExtResource("1_l2236")
+
+[node name="LeftCap" type="TextureRect" parent="." unique_id=1807335228]
+custom_minimum_size = Vector2(2, 3)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("1_7k0xp")
+expand_mode = 1
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=159250274]
+custom_minimum_size = Vector2(32, 3)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 20.0
+nine_patch_stretch = true
+texture_under = ExtResource("2_l2236")
+texture_progress = ExtResource("2_l2236")
+script = ExtResource("3_bjv4q")
+
+[node name="RightCap" type="TextureRect" parent="." unique_id=1159224111]
+custom_minimum_size = Vector2(2, 3)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("4_f3gwj")
+expand_mode = 1

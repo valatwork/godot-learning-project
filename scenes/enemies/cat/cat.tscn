@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://dtf37bpq6cgqf"]
 
 [ext_resource type="PackedScene" uid="uid://c8glpxmpsp4lj" path="res://scenes/enemies/enemy_base/enemy_base.tscn" id="1_15jl2"]
+[ext_resource type="Script" uid="uid://v54i1hw8mlwq" path="res://scenes/enemies/cat/cat.gd" id="2_7w4gh"]
 [ext_resource type="PackedScene" uid="uid://yr544vrykx5h" path="res://components/hitbox/hitbox.tscn" id="2_dibsf"]
 [ext_resource type="Texture2D" uid="uid://bukh7jxh7rwwa" path="res://assets/characters/Cat-Sheet.png" id="2_s7vda"]
+[ext_resource type="AudioStream" uid="uid://b5vsm2lp7oj8g" path="res://assets/audio/sfx/tanweraman-angry-cat-hq-sound-effect-240675.mp3" id="4_i5wre"]
+[ext_resource type="AudioStream" uid="uid://bw5f5wee5us4k" path="res://assets/audio/sfx/freesound_community-very-angry-cat-101289.mp3" id="5_14h2j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s7vda"]
+radius = 9.0
 
 [sub_resource type="Animation" id="Animation_7w4gh"]
 length = 0.001
@@ -20,6 +24,43 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_14h2j"]
+streams_count = 2
+stream_0/stream = ExtResource("4_i5wre")
+stream_1/stream = ExtResource("5_14h2j")
+
+[sub_resource type="Animation" id="Animation_14h2j"]
+resource_name = "attacking"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.30139324, 0.4990622, 0.6999416),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [312, 313, 314, 315]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sounds/AttackSounds")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.24307323,
+"start_offset": 0.032562643,
+"stream": SubResource("AudioStreamRandomizer_14h2j")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="Animation" id="Animation_s7vda"]
 resource_name = "idle"
@@ -39,30 +80,84 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
 }
 
+[sub_resource type="Animation" id="Animation_i5wre"]
+resource_name = "running"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [47, 48, 49, 50, 51]
+}
+
+[sub_resource type="Animation" id="Animation_phha5"]
+resource_name = "walking"
+length = 1.7
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6094896),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 33]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7w4gh"]
 _data = {
 &"RESET": SubResource("Animation_7w4gh"),
-&"idle": SubResource("Animation_s7vda")
+&"attacking": SubResource("Animation_14h2j"),
+&"idle": SubResource("Animation_s7vda"),
+&"running": SubResource("Animation_i5wre"),
+&"walking": SubResource("Animation_phha5")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7w4gh"]
 
 [node name="Cat" unique_id=1579190878 instance=ExtResource("1_15jl2")]
 collision_mask = 26
+script = ExtResource("2_7w4gh")
+walking_speed = 20.0
+running_speed = 50.0
 
 [node name="Sprite2D" parent="." index="0" unique_id=1072700467]
-position = Vector2(1, -3)
+position = Vector2(-1, -10)
 texture = ExtResource("2_s7vda")
 hframes = 8
-vframes = 42
+vframes = 51
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=37803568]
+position = Vector2(0, -1)
 shape = SubResource("CircleShape2D_s7vda")
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=589867005]
 libraries/ = SubResource("AnimationLibrary_7w4gh")
 autoplay = &"idle"
 
+[node name="HurtBox" parent="." index="4" unique_id=1191940660]
+position = Vector2(0, -1)
+
 [node name="HitBox" parent="." index="5" unique_id=575706991 instance=ExtResource("2_dibsf")]
-position = Vector2(20, 0)
+position = Vector2(20, -1)
 collision_shape = SubResource("RectangleShape2D_7w4gh")
+
+[node name="AttackSounds" type="AudioStreamPlayer2D" parent="Sounds" parent_id_path=PackedInt32Array(868715256) index="0" unique_id=118158841]
+
+[node name="AttackTimer" type="Timer" parent="." index="8" unique_id=1949794360]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

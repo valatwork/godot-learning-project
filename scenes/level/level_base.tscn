@@ -266,6 +266,7 @@ collision_mask = 13
 [node name="Debug" type="Node" parent="." unique_id=1602356002]
 
 [node name="Area2D" type="Area2D" parent="Debug" unique_id=1180115102]
+visible = false
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("3_v8w54")
@@ -283,6 +284,7 @@ text = "asdasd"
 label_settings = SubResource("LabelSettings_rgbux")
 
 [node name="Area2D2" type="Area2D" parent="Debug" unique_id=711253318]
+visible = false
 position = Vector2(167, -141)
 collision_layer = 0
 collision_mask = 2
@@ -301,11 +303,11 @@ text = "asdasd"
 label_settings = SubResource("LabelSettings_v8w54")
 
 [node name="DebugUi" parent="Debug" unique_id=2018422893 instance=ExtResource("3_8lvw5")]
+visible = false
 
 [node name="Enemies" type="Node" parent="." unique_id=1361709]
 
 [node name="Husband" parent="Enemies" unique_id=1579190878 instance=ExtResource("6_ppe2f")]
-collision_mask = 6
 
 [node name="Cat" parent="Enemies" unique_id=289950854 instance=ExtResource("7_0mir8")]
 position = Vector2(1, 56)
