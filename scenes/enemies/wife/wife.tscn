@@ -1,5 +1,90 @@
 [gd_scene format=3 uid="uid://dx254wh4h8oit"]
 
 [ext_resource type="PackedScene" uid="uid://c8glpxmpsp4lj" path="res://scenes/enemies/enemy_base/enemy_base.tscn" id="1_8osq1"]
+[ext_resource type="Texture2D" uid="uid://c1n54crsla1lj" path="res://assets/characters/wife.png" id="2_u0q0g"]
+
+[sub_resource type="Animation" id="Animation_u0q0g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_hf8nc"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_nw6sm"]
+resource_name = "running"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [36, 37, 38, 39, 40, 41]
+}
+
+[sub_resource type="Animation" id="Animation_fvr8o"]
+resource_name = "walking"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fvr8o"]
+_data = {
+&"RESET": SubResource("Animation_u0q0g"),
+&"idle": SubResource("Animation_hf8nc"),
+&"running": SubResource("Animation_nw6sm"),
+&"walking": SubResource("Animation_fvr8o")
+}
 
 [node name="Wife" unique_id=1579190878 instance=ExtResource("1_8osq1")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1072700467]
+texture = ExtResource("2_u0q0g")
+hframes = 12
+vframes = 21
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=589867005]
+libraries/ = SubResource("AnimationLibrary_fvr8o")
+autoplay = &"idle"
